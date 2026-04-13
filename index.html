@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --apple-blue: #007aff;
+        --apple-bg: #f2f2f7;
+        --apple-card: rgba(255, 255, 255, 0.75);
+        --apple-text: #1d1d1f;
+        --apple-secondary: #86868b;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background-color: var(--apple-bg);
+        color: var(--apple-text);
+        display: flex;
+        justify-content: center;
+        padding-top: 60px;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .window {
+        width: 100%;
+        max-width: 420px;
+        background: var(--apple-card);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+
+      /* Apple Input Style */
+      .search-container {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--apple-secondary);
+        width: 16px;
+        height: 16px;
+      }
+
+      #search {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        padding: 8px 12px 8px 34px;
+        font-size: 15px;
+        width: 100%;
+        border: none;
+        outline: none;
+        box-sizing: border-box;
+      }
+
+      .input-group {
+        display: flex;
+        background: #fff;
+        border-radius: 12px;
+        padding: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        margin-bottom: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      #eventInput {
+        border: none;
+        padding: 8px 12px;
+        font-size: 15px;
+        flex: 1;
+        outline: none;
+        background: transparent;
+      }
+
+      #addEvent {
+        background: var(--apple-blue);
+        color: white;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* List Design */
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      li {
+        background: transparent;
+        margin-bottom: 2px;
+        padding: 12px 10px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s;
+        cursor: pointer;
+      }
+
+      li:hover {
+        background: rgba(0, 0, 0, 0.03);
+      }
+
+      .event-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .circle-icon {
+        color: var(--apple-secondary);
+        width: 18px;
+        height: 18px;
+      }
+
+      .active .circle-icon {
+        color: var(--apple-blue);
+        fill: var(--apple-blue);
+      }
+
+      .active .eventText {
+        color: var(--apple-secondary);
+        text-decoration: line-through;
+      }
+
+      .deleteBtn {
+        color: var(--apple-secondary);
+        background: transparent;
+        border: none;
+        padding: 5px;
+        cursor: pointer;
+        display: none;
+        transition: color 0.2s;
+      }
+
+      li:hover .deleteBtn {
+        display: block;
+      }
+
+      .deleteBtn:hover {
+        color: #ff3b30;
+      }
+
+      /* Animations */
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .new-item {
+        animation: slideUp 0.3s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="window">
+      <header>
+        <h1>Events</h1>
+        <i
+          data-lucide="more-horizontal"
+          style="color: var(--apple-blue); cursor: pointer"
+        ></i>
+      </header>
+
+      <div class="search-container">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="search" placeholder="Search" />
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="eventInput" placeholder="New event..." />
+        <button id="addEvent">
+          <i data-lucide="plus" style="width: 18px; height: 18px"></i>
+        </button>
+      </div>
+
+      <ul id="eventList">
+        <li class="new-item">
+          <div class="event-left">
+            <i data-lucide="circle" class="circle-icon"></i>
+            <span class="eventText">Weekly Sync-up</span>
+          </div>
+          <button class="deleteBtn">
+            <i data-lucide="trash-2" style="width: 16px; height: 16px"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        function addEvent() {
+          let eventName = $("#eventInput").val().trim();
+          if (eventName === "") return;
+
+          let newItem = `
+              <li class="new-item">
+                  <div class="event-left">
+                    <i data-lucide="circle" class="circle-icon"></i>
+                    <span class="eventText">${eventName}</span>
+                  </div>
+                  <button class="deleteBtn"><i data-lucide="trash-2" style="width: 16px; height: 16px;"></i></button>
+              </li>
+          `;
+
+          $("#eventList").prepend(newItem);
+          $("#eventInput").val("");
+
+          // Refresh icons for new elements
+          lucide.createIcons();
+        }
+
+        $("#addEvent").click(addEvent);
+
+        $("#eventInput").on("keypress", function (e) {
+          if (e.which == 13) addEvent();
+        });
+
+        // Toggle Status
+        $("#eventList").on("click", "li", function (e) {
+          if (!$(e.target).closest(".deleteBtn").length) {
+            $(this).toggleClass("active");
+            // Change circle to check-circle when active
+            let icon = $(this).find(".circle-icon");
+            if ($(this).hasClass("active")) {
+              icon.attr("data-lucide", "check-circle-2");
+            } else {
+              icon.attr("data-lucide", "circle");
+            }
+            lucide.createIcons();
+          }
+        });
+
+        // Delete
+        $("#eventList").on("click", ".deleteBtn", function () {
+          $(this)
+            .parent()
+            .fadeOut(200, function () {
+              $(this).remove();
+            });
+        });
+
+        // Search
+        $("#search").on("keyup", function () {
+          let value = $(this).val().toLowerCase();
+          $("#eventList li").each(function () {
+            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
